@@ -1,0 +1,16 @@
+{
+  "name": "professor-title",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ProfessorTitle.com — static site with an order-form Worker, deployed to Cloudflare Workers (static assets).",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && wrangler dev",
+    "check": "node scripts/build.mjs && wrangler deploy --dry-run",
+    "deploy": "node scripts/build.mjs && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  }
+}
