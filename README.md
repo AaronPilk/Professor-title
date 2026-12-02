@@ -46,3 +46,7 @@ Once the `professortitle.com` zone is on Cloudflare, uncomment the `routes` bloc
 ## Photography
 
 Initial photography is from Unsplash (free license, no attribution required): hero home at dusk, shingle-style porch home, painted brick home, Carolina meadow and wooded land, modern office buildings, and document-review imagery. Swap files in `public/assets/img/` (keep the same names and sizes) to replace any image.
+
+## Cloudflare Pages (alternative to Workers)
+
+The repo also deploys as a Pages project. Settings: Framework preset **None**, Build command **`npm run build`**, Build output directory **`public`**, Root directory blank. The order endpoint runs as a Pages Function (`functions/api/order.js`, sharing `worker/order.js`). Add `RESEND_API_KEY` as an encrypted variable in the Pages project settings to turn on emailed orders.
