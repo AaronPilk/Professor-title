@@ -110,7 +110,7 @@ function header(meta) {
       <ul class="nav__list">
         ${links}
       </ul>
-      <a class="btn btn--navy nav__cta" href="/order-title/"${meta.nav === "order" ? ' aria-current="page"' : ""}>Order Title</a>
+      <a class="btn btn--navy nav__cta" href="mailto:orders@professortitle.com">Order Title</a>
     </nav>
   </div>
 </header>
@@ -137,7 +137,7 @@ function footer() {
           <li><a href="/about/">About</a></li>
           <li><a href="/resources/">Resources / FAQ</a></li>
           <li><a href="/contact/">Contact</a></li>
-          <li><a href="/order-title/">Order Title</a></li>
+          <li><a href="mailto:orders@professortitle.com">Order Title</a></li>
         </ul>
       </div>
       <div>

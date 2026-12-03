@@ -7,14 +7,7 @@
     "directory": "./public",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page",
-    // Only the order endpoint runs the Worker; every other request is served straight from static assets.
-    "run_worker_first": ["/api/*"]
-  },
-  "vars": {
-    "ORDER_TO": "orders@ProfessorTitle.com",
-    // Must be an address on a domain verified in Resend.
-    "ORDER_FROM": "Professor Title Website <website@professortitle.com>"
+    "not_found_handling": "404-page"
   },
   "observability": { "enabled": true }
   // To serve on the real domain, add after the zone is on Cloudflare:

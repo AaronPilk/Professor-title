@@ -1,6 +1,6 @@
 # Professor Title — ProfessorTitle.com
 
-Static marketing site for Professor Title (title insurance, North & South Carolina), served by a Cloudflare Worker with static assets. The Worker only handles the Order Title form (`POST /api/order`); everything else is served straight from `public/`.
+Static marketing site for Professor Title (title insurance, North & South Carolina), served as static assets on Cloudflare. Every Order Title button opens an email to orders@professortitle.com; there is no order form.
 
 ## Structure
 
@@ -8,7 +8,7 @@ Static marketing site for Professor Title (title insurance, North & South Caroli
 src/pages/        Page bodies (one .html per page, with a <!--meta {...}--> block on top)
 scripts/build.mjs Wraps pages in the shared head/header/footer -> public/, writes sitemap.xml
 public/           Deployable site (generated HTML + assets, _headers, robots.txt, icons)
-worker/index.js   Order form endpoint (emails orders via Resend) + static asset passthrough
+worker/index.js   Static asset passthrough (Workers deploy only)
 brand/originals/  Original logo files
 wrangler.jsonc    Cloudflare config
 ```
@@ -23,14 +23,6 @@ npm run dev          # build + local server at http://localhost:8787
 npm run check        # build + wrangler deploy --dry-run
 npm run deploy       # build + deploy to Cloudflare
 ```
-
-## Order form email (optional, recommended)
-
-The order form sends email through [Resend](https://resend.com). Until it is configured, the form still works: it validates the order and then offers the visitor a pre-filled email to orders@ProfessorTitle.com.
-
-1. In Resend, verify the `professortitle.com` domain and create an API key.
-2. `npx wrangler secret put RESEND_API_KEY`
-3. Adjust `ORDER_TO` / `ORDER_FROM` in `wrangler.jsonc` if needed (`ORDER_FROM` must be on the verified domain).
 
 ## Custom domain
 
@@ -49,4 +41,4 @@ Initial photography is from Unsplash (free license, no attribution required): he
 
 ## Cloudflare Pages (alternative to Workers)
 
-The repo also deploys as a Pages project. Settings: Framework preset **None**, Build command **`npm run build`**, Build output directory **`public`**, Root directory blank. The order endpoint runs as a Pages Function (`functions/api/order.js`, sharing `worker/order.js`). Add `RESEND_API_KEY` as an encrypted variable in the Pages project settings to turn on emailed orders.
+The repo also deploys as a Pages project. Settings: Framework preset **None**, Build command **`npm run build`**, Build output directory **`public`**, Root directory blank.

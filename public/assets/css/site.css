@@ -393,6 +393,7 @@ strong { font-weight: 700; }
 }
 .slim-cta p { margin: 0; font-family: var(--serif); font-size: clamp(1.3rem, 2.2vw, 1.65rem); color: var(--navy); }
 .slim-cta .btn-row { margin: 0; }
+.slim-cta .text-link { align-self: center; }
 
 /* Split content */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5.5rem); align-items: center; }

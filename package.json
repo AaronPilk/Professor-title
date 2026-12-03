@@ -2,7 +2,7 @@
   "name": "professor-title",
   "version": "1.0.0",
   "private": true,
-  "description": "ProfessorTitle.com — static site with an order-form Worker, deployed to Cloudflare Workers (static assets).",
+  "description": "ProfessorTitle.com — static site, deployed to Cloudflare Workers (static assets).",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
