@@ -614,3 +614,35 @@ legend { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.16em; text-tran
   .btn:active, .related a:active { transform: none; }
   .nav, .nav-open .nav { transform: none !important; }
 }
+
+/* ---------- Mobile refinements ---------- */
+/* Grid tracks never grow past the viewport, even on 320px phones */
+@media (max-width: 900px) { .feature { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .service-primary { grid-template-columns: minmax(0, 1fr); } }
+html, body { overflow-x: clip; }
+
+/* Eyebrows that wrap keep the gold rule aligned with the first line */
+@media (max-width: 600px) {
+  .eyebrow { align-items: flex-start; letter-spacing: 0.14em; }
+  .eyebrow::before { width: 1.5rem; margin-top: 0.6em; }
+  .page-hero .eyebrow, .hero .eyebrow { font-size: 0.74rem; }
+}
+
+/* Comfortable tap targets (44px) for inline links on touch screens */
+@media (pointer: coarse) {
+  .text-link { min-height: 44px; }
+  .aside-card__contact { gap: 0; }
+  .aside-card__contact .contact-link,
+  .footer-list a,
+  .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-list { gap: 0; }
+}
+
+/* Long email address can wrap on the narrowest phones */
+@media (max-width: 380px) { .contact-card__value .contact-link { white-space: normal; overflow-wrap: anywhere; } }
+
+/* Full-width primary actions on phones */
+@media (max-width: 600px) {
+  .form-actions .btn { width: 100%; min-width: 0; }
+  .hero .btn-row .btn, .cta-band .btn-row .btn { flex: 1 1 auto; justify-content: center; }
+}
